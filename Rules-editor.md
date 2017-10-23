@@ -11,7 +11,7 @@ simplewall have feature to create your own rules and apply it for all network re
 - Ports ranges `20-21; 49152-65534;`
 
 ### Classless Inter-Domain Routing (CIDR):
-CIDR is principally a bitwise, prefix-based standard for the representation of IP addresses and their routing properties. [Wikipedia (Eng)](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
+CIDR is principally a bitwise, prefix-based standard for the representation of IP addresses and their routing properties. [Wikipedia (Eng.)](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
 
 ### IPv4 CIDR blocks:
 |Address format|Mask|
