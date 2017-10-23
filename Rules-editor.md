@@ -1,6 +1,6 @@
 simplewall have feature to create your own rules and apply it for all network requests (global rules) or for specified apps (special rules).
 
-#### Supported syntax formats:
+### Supported syntax formats:
 - IP addresses `192.168.0.1; 192.168.0.1;`
 - IP addresses with port `192.168.0.1:80; 192.168.0.1:80;`
 - IP ranges `192.168.0.1-192.168.0.255; 192.168.0.1-192.168.0.255;`
@@ -10,12 +10,12 @@ simplewall have feature to create your own rules and apply it for all network re
 - Ports `21; 80; 443;`
 - Ports ranges `20-21; 49152-65534;`
 
-#### Classless Inter-Domain Routing (CIDR):
+### Classless Inter-Domain Routing (CIDR):
 CIDR is principally a bitwise, prefix-based standard for the representation of IP addresses and their routing properties. It facilitates routing by allowing blocks of addresses to be grouped into single routing table entries. These groups, commonly called CIDR blocks, share an initial sequence of bits in the binary representation of their IP addresses. IPv4 CIDR blocks are identified using a syntax similar to that of IPv4 addresses: a dotted-decimal address, followed by a slash, then a number from 0 to 32, i.e., a.b.c.d/n. The dotted decimal portion is the IPv4 address. The number following the slash is the prefix length, the number of shared initial bits, counting from the most-significant bit of the address. When emphasizing only the size of a network, the address portion of the notation is usually omitted. Thus, a /20 block is a CIDR block with an unspecified 20-bit prefix.
 
 [Classless Inter-Domain Routing (en)](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
 
-#### IPv4 CIDR blocks:
+### IPv4 CIDR blocks:
 |Address format|Mask|
 |---|---|
 |a.b.c.d/32|255.255.255.255|
@@ -52,7 +52,7 @@ CIDR is principally a bitwise, prefix-based standard for the representation of I
 |a.0.0.0/1|128.0.0.0|
 |0.0.0.0/0|0.0.0.0|
 
-#### IPv6 CIDR blocks:
+### IPv6 CIDR blocks:
 `2001:0db8:0123:4567:89ab:cdef:1234:5678` <br>
 `|||| |||| |||| |||| |||| |||| |||| ||||` <br>
 `|||| |||| |||| |||| |||| |||| |||| |||128	Single end-points and loopback` <br>
