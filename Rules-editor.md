@@ -1,8 +1,8 @@
-## Rules editor
+### Rules editor
 
 simplewall have feature to create your own custom rules to control system network requests.
 
-### Supported syntax formats:
+#### Supported syntax formats:
 - IP addresses `192.168.0.1; 192.168.0.1;`
 - IP addresses with port `192.168.0.1:80; 192.168.0.1:80;`
 - IP ranges `192.168.0.1-192.168.0.255; 192.168.0.1-192.168.0.255;`
