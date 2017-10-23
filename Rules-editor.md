@@ -1,19 +1,23 @@
-simplewall have feature to create your own rules and apply it for all network requests (global rules) or for specified apps (special rules).
+### Introduction:
+simplewall have feature to create your own rules for control network requests.
 
 ### Global rules:
-...
+This rules applied for all apps.
 
 ### Special rules:
-...
-### Supported syntax formats:
+This rules applied for specified manually apps.
+
+### Rule syntax format:
 - IP addresses `192.168.0.1; 192.168.0.1;`
 - IP addresses with port `192.168.0.1:80; 192.168.0.1:80;`
 - IP ranges `192.168.0.1-192.168.0.255; 192.168.0.1-192.168.0.255;`
 - IP with [prefix lengths (CIDR)](#classless-inter-domain-routing-cidr) `192.168.0.1/16; 192.168.0.1/24;`
 - Ports `21; 80; 443;`
 - Ports ranges `20-21; 49152-65534;`
-- Hosts `www.microsoft.com; www.google.com;` (from v2.x)
-- Hosts with ports `www.microsoft.com:443; www.google.com:443;` (from v2.x)
+- Hosts `www.microsoft.com; www.google.com;` (v2.0 and above)
+- Hosts with ports `www.microsoft.com:443; www.google.com:443;` (v2.0 and above)
+
+_To specify more than one ip, port and/or host, use semicolon._
 
 ### Classless Inter-Domain Routing (CIDR):
 CIDR is principally a bitwise, prefix-based standard for the representation of IP addresses and their routing properties. [Wikipedia (Eng.)](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
