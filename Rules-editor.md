@@ -1,6 +1,4 @@
-### Rules editor
-
-simplewall have feature to create your own custom rules to control system network requests.
+simplewall have feature to create your own rules and apply it for all network requests (global rules) or for specified apps (special rules).
 
 #### Supported syntax formats:
 - IP addresses `192.168.0.1; 192.168.0.1;`
