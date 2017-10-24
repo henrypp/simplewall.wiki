@@ -1,10 +1,10 @@
 ### Introduction:
 simplewall have feature to create your own rules for control network requests. And have two types of rules:
 - **Global rules:** rule applied for all apps.<br/>
-_Rule with `"Enable rule for all"` check is enabled are **global** rule._
+_When rule have `"Enable rule (global)"` checkbox is enabled are **global** rule._
 
 - **Special rules:** rule applied for specified manually apps.<br/>
-_Rule with `Path:` list with specified more than one application are **special** rule._
+_When rule have `Apply rule to:` list contain more than one application checked are **special** rule._
 
 ### Rule syntax format:
 - IP addresses `192.168.0.1; 192.168.0.1;`
