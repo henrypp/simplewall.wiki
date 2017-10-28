@@ -19,7 +19,7 @@ _When rule have `Apply rule to:` list contain more than one application checked 
 _To specify more than one ip, port and/or host, use semicolon._
 
 ### Classless Inter-Domain Routing (CIDR):
-CIDR is principally a bitwise, prefix-based standard for the representation of IP addresses and their routing properties. [Wikipedia (Eng.)](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
+CIDR is principally a bitwise, prefix-based standard for the representation of IP addresses and their routing properties. [Wikipedia (en.)](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing)
 
 ### IPv4 CIDR blocks:
 |Address format|Mask|
