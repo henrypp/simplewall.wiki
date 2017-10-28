@@ -1,6 +1,5 @@
 ### How it works?
-The simplewall is implemented through WFP (Windows Filtering Platform) at user-mode level (no drivers etc.)
-https://msdn.microsoft.com/en-us/library/windows/desktop/aa363967(v=vs.85).aspx
+The simplewall is implemented through WFP (Windows Filtering Platform) at user-mode level (no drivers etc.). [MSDN (en.)](https://msdn.microsoft.com/en-us/library/windows/desktop/aa363967(v=vs.85).aspx)
 
 ### Disabling of Windows Firewall is required?
 Yes.
