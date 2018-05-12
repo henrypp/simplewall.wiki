@@ -15,7 +15,7 @@ _When rule is enabled and "Apply rule to" list have one or more apps selected._
 - IP addresses with port `192.168.0.1:80; 192.168.0.1:443;`
 - IP ranges `192.168.0.1-192.168.0.255; 192.168.0.1-192.168.0.255;`
 - IP ranges (with port) `192.168.0.1-192.168.0.255:80; 192.168.0.1-192.168.0.255:443;` (v2.0.20 and above)
-- IP with [prefix lengths (CIDR)](#classless-inter-domain-routing-cidr) `192.168.0.1/16; 192.168.0.1/24;`
+- IP with [prefix lengths (CIDR)](#classless-inter-domain-routing-cidr) `192.168.0.0/16; 192.168.0.0/24;`
 - Ports `21; 80; 443;`
 - Ports ranges `20-21; 49152-65534;`
 - Hosts `www.microsoft.com; www.google.com;` (v2.0 and above)
