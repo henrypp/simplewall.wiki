@@ -39,3 +39,13 @@ sc start mpssvc
 rem Restore WF profiles
 netsh advfirewall set allprofiles state on
 ~~~
+
+### How can i view all installed filters and WFP state
+Use command line (run as administrator).
+
+**dump_wfp.bat**
+~~~bat
+cd /d %USERPROFILE%\Desktop
+netsh wfp show filters
+netsh wfp show state
+~~~
