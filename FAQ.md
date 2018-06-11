@@ -16,13 +16,11 @@ Use command line (run as administrator).
 @echo off
 
 rem Disable WF profiles
-
 netsh advfirewall set allprofiles state off
 
 rem Disable WF services (does not worked on Windows 10 Redstone 4+)
-
-sc config mpssvc start disabled
-sc config mpsdrv start disabled
+sc config mpssvc start= disabled
+sc config mpsdrv start= disabled
 sc stop mpssvc
 sc stop mpsdrv
 
@@ -33,13 +31,11 @@ sc stop mpsdrv
 @echo off
 
 rem Restore WF services
-
-sc config mpssvc start auto
-sc config mpsdrv start auto
-sc start mpssvc
+sc config mpsdrv start= auto
+sc config mpssvc start= auto
 sc start mpsdrv
+sc start mpssvc
 
 rem Restore WF profiles
-
 netsh advfirewall set allprofiles state on
 ~~~
