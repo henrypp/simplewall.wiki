@@ -53,4 +53,4 @@ netsh wfp show filters
 netsh wfp show state
 ~~~
 
-Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) with all provider, callouts, layers for _ALL firewalls_ will be dumped into `wfpstate.xml` file, open in any text editor and read.
+Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) information with all provider, callouts, layers for _ALL firewalls_ will be dumped into `wfpstate.xml` file, open in any text editor and read.
