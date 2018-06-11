@@ -45,7 +45,10 @@ Use command line (run as administrator).
 
 **dump_wfp.bat**
 ~~~bat
+@echo off
+
 cd /d %USERPROFILE%\Desktop
+
 netsh wfp show filters
 netsh wfp show state
 ~~~
