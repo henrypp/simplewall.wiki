@@ -52,3 +52,5 @@ cd /d %USERPROFILE%\Desktop
 netsh wfp show filters
 netsh wfp show state
 ~~~
+
+Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) with all provider, callouts, layers will be dumped into `wfpstate.xml` file, open in any text editor and read.
