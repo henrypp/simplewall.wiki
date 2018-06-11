@@ -40,7 +40,7 @@ rem Restore WF profiles
 netsh advfirewall set allprofiles state on
 ~~~
 
-### How can i view all installed filters and WFP state
+### How can i view all installed filters
 Use command line (run as administrator).
 
 **dump_wfp.bat**
@@ -53,4 +53,4 @@ netsh wfp show filters
 netsh wfp show state
 ~~~
 
-Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) with all provider, callouts, layers will be dumped into `wfpstate.xml` file, open in any text editor and read.
+Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) with all provider, callouts, layers for _ALL firewalls_ will be dumped into `wfpstate.xml` file, open in any text editor and read.
