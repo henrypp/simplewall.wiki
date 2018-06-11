@@ -54,3 +54,10 @@ netsh wfp show state
 ~~~
 
 Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) information with all provider, callouts, layers for _ALL firewalls_ will be dumped into `wfpstate.xml` file, open in any text editor and read.
+
+### How can i use 3-rd party software to view log
+
+Download [CSVFileView](https://www.nirsoft.net/utils/csv_file_view.html) utility from Nirsoft.
+Add line `LogViewer=.\csvfileview.exe` into `simplewall.ini` and restart simplewall.
+
+![](https://www.nirsoft.net/utils/csvfileview.png)
