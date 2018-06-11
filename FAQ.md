@@ -7,7 +7,7 @@ Partially yes (read below).
 ### Did it compatible with Windows Firewall?
 Yes. simplewall installs and configure his own WFP (Windows Filtering Platform) provider, it means that simplewall does not change any of Windows Firewall configuration, but Windows Firewall filters have high priority and processed first, thats why you need disable Windows Firewall.
 
-### How can i disable/restore Windows Firewall?
+### How can i disable Windows Firewall?
 Use command line (run as administrator).
 
 **disable_wf.bat**
