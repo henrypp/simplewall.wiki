@@ -57,6 +57,8 @@ Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Pl
 
 ### How can i use 3-rd party software to view log
 
+simplewall uses CSV (Comma-Separated Values) text file as log database.
+
 * Download [CSVFileView](https://www.nirsoft.net/utils/csv_file_view.html) utility from Nirsoft.
 * Add line `LogViewer=.\csvfileview.exe` into `simplewall.ini`.
 * Restart simplewall.
