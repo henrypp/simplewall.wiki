@@ -12,7 +12,7 @@ _When rule is enabled and "Apply rule to" list have one or more apps selected._
 
 ### Rule syntax format:
 - IP addresses `192.168.0.1; 192.168.0.1;`
-- IP addresses with port `192.168.0.1:80; 192.168.0.1:443;`
+- IP addresses with port `192.168.0.1:80; 192.168.0.1:443; [fc00::]:443;`
 - IP ranges `192.168.0.1-192.168.0.255; 192.168.0.1-192.168.0.255;`
 - IP ranges (with port) `192.168.0.1-192.168.0.255:80; 192.168.0.1-192.168.0.255:443;` (v2.0.20 and above)
 - IP with [prefix lengths (CIDR)](#classless-inter-domain-routing-cidr) `192.168.0.0/16; 192.168.0.0/24;`
