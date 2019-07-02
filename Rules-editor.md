@@ -1,7 +1,7 @@
 ### Introduction:
 simplewall have feature to create your own rules for control network requests.
 
-![Rules editor](https://www.henrypp.org/images/simplewall_rules.png?fiox)
+![Rules editor](https://www.henrypp.org/images/simplewall_rules.png)
 
 And have two types of rules:
 - **Global rules:** rule applied for all apps.<br/>
