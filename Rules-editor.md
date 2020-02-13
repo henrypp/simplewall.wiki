@@ -11,15 +11,15 @@ _When rule is enabled and "Apply rule to" list does not have any apps selected._
 _When rule is enabled and "Apply rule to" list have one or more apps selected._
 
 ### Rule syntax format:
-- IP addresses `192.168.0.1; 192.168.0.1;`
+- IP addresses `192.168.0.1; 192.168.0.1; [fc00::]`
 - IP addresses with port `192.168.0.1:80; 192.168.0.1:443; [fc00::]:443;`
 - IP ranges `192.168.0.1-192.168.0.255; 192.168.0.1-192.168.0.255;`
-- IP ranges (with port) `192.168.0.1-192.168.0.255:80; 192.168.0.1-192.168.0.255:443;` (v2.0.20 and above)
-- IP with [prefix lengths (CIDR)](#classless-inter-domain-routing-cidr) `192.168.0.0/16; 192.168.0.0/24;`
+- IP ranges (with port) `192.168.0.1-192.168.0.255:80; 192.168.0.1-192.168.0.255:443;` (v2.0.20+)
+- IP with [prefix lengths (CIDR)](#classless-inter-domain-routing-cidr) `192.168.0.0/16; 192.168.0.0/24; fe80::/10`
 - Ports `21; 80; 443;`
 - Ports ranges `20-21; 49152-65534;`
-- Hosts `www.microsoft.com; www.google.com;` (v2.0 and above)
-- Hosts with ports `www.microsoft.com:443; www.google.com:443;` (v2.0 and above)
+- Hosts `www.microsoft.com; www.google.com;` (v2.0+)
+- Hosts with ports `www.microsoft.com:443; www.google.com:443;` (v2.0+)
 
 _To specify more than one ip, port and/or host, use semicolon._
 
