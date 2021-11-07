@@ -1,66 +1,106 @@
-### How it works?
-The simplewall is implemented through WFP (Windows Filtering Platform) at user-mode level (no drivers etc.). [MSDN (en.)](https://msdn.microsoft.com/en-us/library/windows/desktop/aa363967(v=vs.85).aspx)
+### FAQ:
+#### Q: Are internet connections blocked when simplewall is not running?
+A: Yes. Installed filters are working even if simplewall is terminated.
 
-### Disabling of Windows Firewall is required?
-Partially yes (read below).
+#### Q: What apps are blocked in default configuration?
+A: By default, simplewall blocks **all** applications, you do not need to create custom rules to block specific application.
 
-### Did it compatible with Windows Firewall?
-Yes. simplewall installs and configure his own WFP (Windows Filtering Platform) provider, it means that simplewall does not change any of Windows Firewall configuration, but Windows Firewall filters have high priority and processed first, thats why you need disable Windows Firewall.
+#### Q: Is it safe to use simplewall with Windows Firewall?
+A:  Yes. You do not need to disable Windows Firewall. This two firewall works independently.
 
-### How can i disable Windows Firewall?
-Use command line (run as administrator).
+#### Q: How can i disable blocklist entirely?
+A:  Open `Settings` -> `Blocklist` and then click radio buttons labeled `Disable`.
 
-**disable_wf.bat**
+#### Q: Where is blacklist mode?
+A: Blacklist was removed many days ago for uselessness. But if you need it, you can still configure it.
 
+<details>
+<summary>Solution: Configure blacklist mode in simplewall:</summary>
+
+---
+1) Open `Settings` -> `Rules`
+2) Uncheck `Block outbound for all` and `Block inbound for all` options.
+3) Create user rule (green cross on toolbar) with block action, any direction, `Block connection` name and empty remote and local rule.
+4) You can assign this rule for apps whatever you want to block network access.
+</details>
+
+#### Q: Why does my network icon have an exclamation mark?
+A: When you are connected to a network, Windows checks for internet connectivity using Active Probing. This feature is named as NCSI (Network Connectivity Status Indicator). You can resolve this by one of this ways:
+
+<details>
+<summary>Solution 1: Enable NCSI through internal system rule:</summary>
+
+---
+1) Open `System rules` tab.
+2) Allow `NCSI` rule (enabled by default).
+</details>
+
+<details>
+<summary>Solution 2: Disable NCSI through system registry:</summary>
+
+---
+Create `Disable NCSI.reg` and import it into registry.
+
+```reg
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator]
+"NoActiveProbe"=dword:00000001
+"DisablePassivePolling"=dword:00000001
+```
+</details>
+
+<details>
+<summary>Solution 3: Disable NCSI through group policy:</summary>
+
+---
+1) Launch the group policy editor (`gpedit.msc` ).
+2) Go to `Computer Configuration -> Administrative Templates -> System -> Internet Communication Management -> Internet Communication Settings`.
+3) Double-click `Turn off Windows Network Connectivity Status Indicator active tests` and then select Enabled. Click Ok.
+4) Open the Command Prompt (Admin) and enter `gpupdate /force` to enforce the changes made to the Group Policies.
+</details>
+
+#### Q: How can i disable Windows Firewall?
+Start command line as administrator, and enter commands:
+
+<details>
+<summary>Disable Windows Firewall profiles:</summary>
+
+---
 ~~~bat
-@echo off
-
-rem Disable WF profiles
 netsh advfirewall set allprofiles state off
-
-rem Disable WF services (does not worked on Windows 10 Redstone 4+)
-sc config mpssvc start= disabled
-sc config mpsdrv start= disabled
-sc stop mpssvc
-sc stop mpsdrv
-
 ~~~
+</details>
 
-**restore_wf.bat**
+<details>
+<summary>Enable Windows Firewall profiles:</summary>
+
+---
 ~~~bat
-@echo off
-
-rem Restore WF services
-sc config mpsdrv start= auto
-sc config mpssvc start= auto
-sc start mpsdrv
-sc start mpssvc
-
-rem Restore WF profiles
 netsh advfirewall set allprofiles state on
 ~~~
+</details>
 
-### How can i view all installed filters
-Use command line (run as administrator).
+#### Q: How can i view all filters information?
+Start command line as administrator, and enter commands:
 
-**dump_wfp.bat**
+<details>
+<summary>Dump WFP filters and it's state:</summary>
+
+---
 ~~~bat
-@echo off
-
 cd /d %USERPROFILE%\Desktop
 
 netsh wfp show filters
 netsh wfp show state
 ~~~
+</details>
 
-Filters information will be dumped into `filters.xml`, WFP (Windows Filtering Platform) information with all provider, callouts, layers for _ALL firewalls_ will be dumped into `wfpstate.xml` file, open in any text editor and read.
+- Filters information saved into `filters.xml` file.
+- Filters, providers, callouts and layers for _ALL firewalls_ saved into `wfpstate.xml` file.
 
-### How can i use 3-rd party software to view log
+Open it in any text editor and study.
 
-simplewall uses CSV (Comma-Separated Values) text file as log database.
-
-* Download [CSVFileView](https://www.nirsoft.net/utils/csv_file_view.html) utility from Nirsoft.
-* Add line `LogViewer=.\csvfileview.exe` into `simplewall.ini`.
-* Restart simplewall.
-
-![](https://www.nirsoft.net/utils/csvfileview.png)
+#### Q: Other questions:
+- [How to fix Windows Update and Windows Store internet access (temporary solution)](https://github.com/henrypp/simplewall/issues/206#issuecomment-439830634)
+- [Windows Security center integration (impossible)](https://stackoverflow.com/questions/3698285/how-can-i-tell-the-windows-security-center-that-im-an-antivirus/3698375#3698375)
